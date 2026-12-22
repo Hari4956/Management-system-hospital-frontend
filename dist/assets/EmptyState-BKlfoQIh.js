@@ -1,0 +1,6 @@
+import{c as d,j as e,a as l}from"./index-DLaX82Jr.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const m=[["polyline",{points:"22 12 16 12 14 15 10 15 8 12 2 12",key:"o97t9d"}],["path",{d:"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",key:"oot6mr"}]],n=d("Inbox",m),c=({icon:r=n,title:a="No records found",description:o="There are no items to display at the moment.",actionLabel:t,onAction:s})=>e.jsxs("div",{className:"flex flex-col items-center justify-center p-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 my-4",children:[e.jsx("div",{className:"p-3 bg-primary-50 dark:bg-primary-950/50 text-primary-600 dark:text-primary-400 rounded-full mb-3",children:e.jsx(r,{className:"w-8 h-8"})}),e.jsx("h4",{className:"text-base font-bold text-slate-800 dark:text-slate-200",children:a}),e.jsx("p",{className:"text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1 mb-4",children:o}),t&&s&&e.jsx(l,{size:"sm",onClick:s,children:t})]});export{c as E};

@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+/*
+ * Dark mode is driven by the `.dark` class on <html> (set by the theme slice and the
+ * pre-paint script in index.html). Tailwind v4 defaults `dark:` to the OS media query,
+ * which is why the old toggle never worked — this line makes `dark:` follow the class.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   DESIGN TOKENS — change the brand here; every component picks it up.
+   primary  : clinical teal (buttons, links, active nav, focus rings)
+   accent   : deep indigo (secondary highlights, gradients with primary)
+   slate    : the neutral scale, re-tuned to a cool teal-tinted grey with
+              a deep "ink" end for dark mode surfaces
+   ========================================================================== */
+@theme static {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --color-primary-50: oklch(0.975 0.014 192);
+  --color-primary-100: oklch(0.948 0.032 192);
+  --color-primary-200: oklch(0.900 0.062 192);
+  --color-primary-300: oklch(0.830 0.095 191);
+  --color-primary-400: oklch(0.745 0.118 190);
+  --color-primary-500: oklch(0.655 0.122 191);
+  --color-primary-600: oklch(0.560 0.108 193);
+  --color-primary-700: oklch(0.480 0.092 195);
+  --color-primary-800: oklch(0.405 0.076 197);
+  --color-primary-900: oklch(0.345 0.062 199);
+  --color-primary-950: oklch(0.250 0.046 201);
+
+  --color-accent-50: oklch(0.970 0.016 268);
+  --color-accent-100: oklch(0.935 0.034 268);
+  --color-accent-200: oklch(0.875 0.064 268);
+  --color-accent-300: oklch(0.790 0.104 268);
+  --color-accent-400: oklch(0.690 0.148 268);
+  --color-accent-500: oklch(0.595 0.180 268);
+  --color-accent-600: oklch(0.515 0.195 268);
+  --color-accent-700: oklch(0.450 0.180 268);
+  --color-accent-800: oklch(0.385 0.150 268);
+  --color-accent-900: oklch(0.330 0.115 268);
+  --color-accent-950: oklch(0.240 0.080 268);
+
+  --color-slate-50: oklch(0.985 0.0035 210);
+  --color-slate-100: oklch(0.966 0.0060 210);
+  --color-slate-200: oklch(0.926 0.0100 212);
+  --color-slate-300: oklch(0.868 0.0140 214);
+  --color-slate-400: oklch(0.712 0.0200 218);
+  --color-slate-500: oklch(0.556 0.0220 222);
+  --color-slate-600: oklch(0.452 0.0220 226);
+  --color-slate-700: oklch(0.372 0.0210 230);
+  --color-slate-800: oklch(0.285 0.0190 234);
+  --color-slate-900: oklch(0.218 0.0170 238);
+  --color-slate-950: oklch(0.163 0.0140 240);
+}
+
+/* Runtime theme variables (charts, toasts, glass panels) — switch with `.dark`. */
+:root {
+  color-scheme: light;
+  --app-bg: var(--color-slate-50);
+  --surface: #ffffff;
+  --surface-fg: var(--color-slate-900);
+  --surface-border: var(--color-slate-200);
+  --muted-fg: var(--color-slate-500);
+
+  /* Validated with the dataviz palette checker (chroma floor + lightness band, both modes). */
+  --chart-1: oklch(0.60 0.104 185);
+  --chart-2: var(--color-accent-500);
+  --chart-3: oklch(0.62 0.15 155);   /* green */
+  --chart-4: oklch(0.74 0.15 70);    /* amber */
+  --chart-5: oklch(0.60 0.19 20);    /* rose  */
+  --chart-6: oklch(0.58 0.17 310);   /* purple */
+  --chart-grid: var(--color-slate-200);
+  --chart-axis: var(--color-slate-500);
+}
+
+.dark {
+  color-scheme: dark;
+  --app-bg: var(--color-slate-950);
+  --surface: var(--color-slate-900);
+  --surface-fg: var(--color-slate-100);
+  --surface-border: var(--color-slate-800);
+  --muted-fg: var(--color-slate-400);
+
+  --chart-1: oklch(0.68 0.104 190);
+  --chart-2: var(--color-accent-400);
+  --chart-3: oklch(0.74 0.15 155);
+  --chart-4: oklch(0.81 0.14 75);
+  --chart-5: oklch(0.70 0.17 20);
+  --chart-6: oklch(0.70 0.15 310);
+  --chart-grid: var(--color-slate-800);
+  --chart-axis: var(--color-slate-400);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Smooth colour change when switching themes (not on first paint). */
+  html.theme-ready body,
+  html.theme-ready .theme-transition {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  :focus-visible {
+    outline-color: var(--color-primary-500);
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-slate-400) 45%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--color-slate-500) 65%, transparent);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--color-slate-600) 55%, transparent);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--color-slate-500) 75%, transparent);
+}
+
+/* Glassmorphism & Micro Utilities */
+.glass-panel {
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-panel {
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Modal backdrop animation */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 0.2s ease-out forwards;
+}
+
+/* Modal card entrance animation */
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Inside popups, field labels use normal casing: easier to scan and they no longer
+   wrap onto two lines and push their control out of line with its neighbours. */
+[role='dialog'] .field-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+/* Phones: popups rise from the bottom like a sheet */
+@keyframes modalSheetUp {
+  from {
+    opacity: 0.6;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .animate-modal-enter {
+    animation: modalSheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+/* Side drawers slide in from their edge */
+@keyframes drawerInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes drawerInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-drawer-right {
+  animation: drawerInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-left {
+  animation: drawerInLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px color-mix(in oklab, var(--color-primary-500) 22%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 25px color-mix(in oklab, var(--color-primary-500) 42%, transparent);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+/* Login brand panel: ECG trace that draws itself, pauses, and repeats */
+.ecg-trace {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: ecgDraw 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+}
+
+@keyframes ecgDraw {
+  0% { stroke-dashoffset: 900; opacity: 1; }
+  60% { stroke-dashoffset: 0; opacity: 1; }
+  85% { stroke-dashoffset: 0; opacity: 0.25; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecg-trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .animate-fade-in,
+  .animate-modal-enter,
+  .animate-modal-backdrop,
+  .animate-drawer-right,
+  .animate-drawer-left {
+    animation-duration: 0.01ms;
+  }
+}
+
+/* Print Styles
+ * A popup marks what should be printed with .printable-area. When one is on screen,
+ * everything else is removed from the print layout (display: none, so it leaves no
+ * blank space) and every wrapper around the document is reset to normal flow, so the
+ * document starts at the top of the page and long bills continue onto page 2.
+ * Pages without a printable document print normally.
+ */
+@media print {
+  @page {
+    size: A4 portrait;
+    /* No page margin = the browser has no room for its own date/URL header and footer.
+       The document adds its own padding instead (.print-sheet). */
+    margin: 0;
+  }
+
+  @page thermal {
+    size: 80mm 297mm;
+    margin: 0;
+  }
+
+  /* OPD queue tokens: A6 portrait (105 x 148 mm). */
+  @page token-a6 {
+    size: 105mm 148mm; /* A6 portrait; CSS has no 'A6' size keyword */
+    margin: 0;
+  }
+
+  html:has(.printable-area),
+  body:has(.printable-area) {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body:has(.printable-area) > :not(:has(.printable-area)) {
+    display: none !important;
+  }
+
+  body:has(.printable-area) :has(.printable-area) {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    animation: none !important;
+    overflow: visible !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+
+  body:has(.printable-area) :has(.printable-area) > :not(:has(.printable-area)):not(.printable-area) {
+    display: none !important;
+  }
+
+  .printable-area {
+    position: static !important;
+    transform: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Paper documents (invoices, prescription): full page width with their own margins. */
+  .print-sheet {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 12mm 14mm !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* A5 invoice (148 x 210 mm): same document, tighter page margins. */
+  .print-sheet.print-a5 {
+    padding: 8mm 9mm !important;
+  }
+
+  /* Small slips (token, ID card): keep their own size, centred near the top. */
+  .print-slip {
+    width: 95mm !important;
+    max-width: 95mm !important;
+    margin: 12mm auto 0 !important;
+  }
+
+  /* A6 token card: exactly one A6 sheet (a hair shorter so rounding never adds a blank page). */
+  .print-a6 {
+    page: token-a6;
+    width: 105mm !important;
+    max-width: 105mm !important;
+    height: 147.5mm !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  /* 80mm thermal receipt printers. */
+  .print-thermal {
+    page: thermal;
+    width: 72mm !important;
+    max-width: 72mm !important;
+    margin: 0 auto !important;
+    padding: 4mm 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .printable-area thead {
+    display: table-header-group;
+  }
+
+  .printable-area tr,
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}

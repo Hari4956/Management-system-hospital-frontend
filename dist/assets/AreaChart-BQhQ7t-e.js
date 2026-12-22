@@ -1,0 +1,1 @@
+import{o as a,p as s,X as r,Y as i,q as x}from"./BarChart-D-ovIMg9.js";var A=a({chartName:"AreaChart",GraphicalChild:s,axisComponents:[{axisType:"xAxis",AxisComp:r},{axisType:"yAxis",AxisComp:i}],formatAxisMap:x});export{A};

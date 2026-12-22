@@ -1,0 +1,1 @@
+const e=t=>String(t).padStart(2,"0"),n=(t=new Date)=>`${t.getFullYear()}-${e(t.getMonth()+1)}-${e(t.getDate())}`,o=()=>n(new Date),s=(t,a=new Date)=>n(new Date(a.getFullYear(),a.getMonth(),a.getDate()+t));export{n as a,s as b,o as t};

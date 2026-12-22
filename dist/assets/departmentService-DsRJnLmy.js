@@ -1,0 +1,1 @@
+import{E as t}from"./index-DLaX82Jr.js";const p={getDepartments:async(e={})=>t.get("/departments",{params:e}),createDepartment:async e=>t.post("/departments",e),updateDepartment:async(e,a)=>t.put(`/departments/${e}`,a),deleteDepartment:async e=>t.delete(`/departments/${e}`)};export{p as d};

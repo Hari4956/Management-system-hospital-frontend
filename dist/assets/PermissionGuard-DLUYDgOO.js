@@ -1,0 +1,1 @@
+import{f as h,j as n}from"./index-DLaX82Jr.js";const m=({children:i,permission:r,anyPermissions:t,allPermissions:s,fallback:l=null})=>{const{hasPermission:o,hasAnyPermission:u,hasAllPermissions:f}=h();let e=!0;return r?e=o(r):t&&t.length>0?e=u(t):s&&s.length>0&&(e=f(s)),e?n.jsx(n.Fragment,{children:i}):l};export{m as P};

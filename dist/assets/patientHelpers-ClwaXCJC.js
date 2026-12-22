@@ -1,0 +1,1 @@
+const r=(e,n="")=>!e||typeof e!="object"?n:e.fullName||[e.firstName,e.lastName].filter(Boolean).join(" ")||n,a=e=>{const n=String(e||"").trim();return n?!/^(none|nil|no|na|n\/a|nka|nkda|-|no known( drug)? allerg(y|ies)( reported)?)\.?$/i.test(n):!1};export{r as g,a as h};

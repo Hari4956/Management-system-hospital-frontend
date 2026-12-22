@@ -1,0 +1,6 @@
+import{c as t,j as e,L as a,a as s,aL as r}from"./index-DLaX82Jr.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const o=[["path",{d:"M12 17h.01",key:"p32p05"}],["path",{d:"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z",key:"1mlx9k"}],["path",{d:"M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3",key:"mhlwft"}]],l=t("FileQuestion",o),i=()=>e.jsxs("div",{className:"flex min-h-[70vh] flex-col items-center justify-center text-center p-6 animate-fade-in",children:[e.jsx("div",{className:"p-4 bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-primary-400 rounded-full mb-4",children:e.jsx(l,{className:"w-12 h-12"})}),e.jsx("h1",{className:"text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100",children:"404"}),e.jsx("h2",{className:"text-lg font-bold text-slate-800 dark:text-slate-200 mt-2",children:"Page Not Found"}),e.jsx("p",{className:"text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1 mb-6",children:"The hospital route or resource you are looking for does not exist or has been moved."}),e.jsx(a,{to:"/",children:e.jsx(s,{leftIcon:r,children:"Return to Hospital Dashboard"})})]});export{i as NotFound,i as default};

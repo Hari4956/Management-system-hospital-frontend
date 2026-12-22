@@ -1,0 +1,1 @@
+import{E as t}from"./index-DLaX82Jr.js";const o={getQueue:async(e={})=>await t.get("/prescriptions/queue",{params:e}),getDocument:async e=>await t.get(`/prescriptions/${e}/document`),updateDispenseStatus:async(e,s,n="")=>await t.patch(`/prescriptions/${e}/dispense-status`,{status:s,note:n})};export{o as p};

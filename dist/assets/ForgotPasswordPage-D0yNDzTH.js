@@ -1,0 +1,11 @@
+import{c as a,j as e,L as s}from"./index-DLaX82Jr.js";import{C as t,a as r,b as d,c as l,d as o,e as n}from"./Card-ChokYNkV.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const i=[["path",{d:"m12 19-7-7 7-7",key:"1l729n"}],["path",{d:"M19 12H5",key:"x3x0zl"}]],c=a("ArrowLeft",i);/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const x=[["path",{d:"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",key:"oel41y"}],["path",{d:"M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3",key:"mhlwft"}],["path",{d:"M12 17h.01",key:"p32p05"}]],m=a("ShieldQuestion",x),j=()=>e.jsx("div",{className:"min-h-screen flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 relative",children:e.jsx("div",{className:"w-full max-w-md space-y-6 animate-fade-in",children:e.jsxs(t,{className:"shadow-2xl shadow-slate-900/10 dark:shadow-black/40 hover:shadow-2xl",children:[e.jsxs(r,{children:[e.jsx(d,{className:"text-lg font-bold text-slate-900 dark:text-white",children:"Forgot Your Password?"}),e.jsx(l,{children:"Self-service password reset is not available."})]}),e.jsx(o,{children:e.jsxs("div",{className:"p-4 bg-slate-50 border border-slate-200 dark:bg-slate-800/60 dark:border-slate-700 rounded-xl text-center space-y-2",children:[e.jsx(m,{className:"w-8 h-8 text-primary-600 dark:text-primary-400 mx-auto"}),e.jsx("p",{className:"text-sm text-slate-700 dark:text-slate-200",children:"Contact your administrator to reset your password."}),e.jsx("p",{className:"text-xs text-slate-500 dark:text-slate-400",children:"An administrator can set a new password for you from the Users page."})]})}),e.jsx(n,{className:"justify-center border-t border-slate-200 dark:border-slate-800",children:e.jsxs(s,{to:"/login",className:"inline-flex items-center text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline gap-1.5",children:[e.jsx(c,{className:"w-4 h-4"}),e.jsx("span",{children:"Back to Sign In"})]})})]})})});export{j as ForgotPasswordPage,j as default};
